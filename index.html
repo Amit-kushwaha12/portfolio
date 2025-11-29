@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amit Kushwaha | Full Stack Developer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Kanit (Bold Headings) & Inter (Clean Text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Kanit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Typing Effect Library -->
+    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+
+    <!-- Scroll Reveal Library -->
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Kanit', 'sans-serif'],
+                    },
+                    colors: {
+                        bg: '#050505',
+                        surface: '#121212',
+                        surface2: '#1E1E1E',
+                        brand: {
+                            DEFAULT: '#FFD700', // Gold
+                            dark: '#D4AF37',    // Darker Gold
+                            light: '#FFFACD'    // Light Gold
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD700;
+        }
+
+        /* Gold Glow Text */
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Skill Bar Animation */
+        @keyframes fillBar {
+            from { width: 0; }
+            to { width: var(--width); }
+        }
+        .skill-fill {
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        /* Nav Link Hover Effect */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FFD700;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::before {
+            width: 100%;
+        }
+        .nav-link.active::before {
+            width: 100%;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Button Hover Glow */
+        .btn-glow:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand selection:text-black">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-bg/90 backdrop-blur-md border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-heading text-3xl font-bold text-white tracking-wider">
+                        AMIT<span class="text-brand">.</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-white hover:text-brand px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-brand px-3 py-2 rounded-md text-sm font-medium transition-colors">About</a>
+                        <a href="#skills" class="nav-link text-gray-300 hover:text-brand px-3 py-2 rounded-md text-sm font-medium transition-colors">Skills</a>
+                        <a href="#projects" class="nav-link text-gray-300 hover:text-brand px-3 py-2 rounded-md text-sm font-medium transition-colors">Projects</a>
+                        <a href="#contact" class="nav-link text-gray-300 hover:text-brand px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="text-gray-300 hover:text-white p-2">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-surface border-t border-white/10" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block text-white hover:text-brand px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#about" class="block text-gray-300 hover:text-brand px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#skills" class="block text-gray-300 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <a href="#projects" class="block text-gray-300 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#contact" class="block text-gray-300 hover:text-brand px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-bg">
+        <!-- Background Glows -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div class="order-2 md:order-1 reveal-left">
+                <h3 class="text-brand font-bold tracking-wider mb-2 text-lg">HELLO!</h3>
+                <h1 class="font-heading text-5xl md:text-7xl font-bold text-white mb-4 leading-tight">
+                    I'm <span class="text-white">Amit</span> <br>
+                    <span class="text-brand text-glow">Kushwaha</span>
+                </h1>
+                <div class="text-2xl md:text-3xl text-gray-400 font-light mb-8 h-10">
+                    <span id="typed-text"></span>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-brand text-black font-heading font-bold rounded-full btn-glow transition-all transform hover:-translate-y-1">
+                        HIRE ME
+                    </a>
+                    <a href="#projects" class="px-8 py-4 border border-gray-600 text-white font-heading font-bold rounded-full hover:border-brand hover:text-brand transition-all transform hover:-translate-y-1">
+                        MY WORKS
+                    </a>
+                </div>
+
+                <div class="mt-12 flex gap-6 text-gray-400">
+                    <div class="flex items-center gap-2">
+                        <span class="text-brand font-bold text-2xl">10+</span>
+                        <span class="text-sm leading-tight">Projects<br>Completed</span>
+                    </div>
+                    <div class="w-px h-10 bg-gray-700"></div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-brand font-bold text-2xl">B.Tech</span>
+                        <span class="text-sm leading-tight">CSE<br>Student</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image Content -->
+            <div class="order-1 md:order-2 flex justify-center md:justify-end reveal-right relative">
+                <div class="relative w-72 h-72 md:w-[450px] md:h-[450px]">
+                    <!-- Placeholder Image with styling -->
+                    <div class="absolute inset-0 bg-brand rounded-full blur-xl opacity-20 animate-pulse"></div>
+                    <!-- UPDATED: Added user's image source -->
+                    <img src="amit.jpeg" alt="Amit Kushwaha" class="relative z-10 w-full h-full object-cover rounded-full border-4 border-surface2 grayscale hover:grayscale-0 transition-all duration-500" onerror="this.src='https://ui-avatars.com/api/?name=Amit+Kushwaha&background=FFD700&color=000&size=500&font-size=0.3'">
+                    
+                    <!-- Floating Icons -->
+                    <div class="absolute top-10 -left-4 w-16 h-16 bg-surface2 border border-white/10 rounded-full flex items-center justify-center animate-bounce delay-100 z-20">
+                        <i data-lucide="code-2" class="text-brand w-8 h-8"></i>
+                    </div>
+                    <div class="absolute bottom-20 -right-4 w-14 h-14 bg-surface2 border border-white/10 rounded-full flex items-center justify-center animate-bounce delay-300 z-20">
+                        <i data-lucide="database" class="text-blue-400 w-6 h-6"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Styled like Screenshot) -->
+    <section id="about" class="py-24 bg-surface relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left">
+                    <div class="relative rounded-lg overflow-hidden border border-white/5">
+                        <!-- UPDATED: Added user's image source here too -->
+                        <img src="amit.jpeg" alt="Amit Kushwaha" class="w-full h-full object-cover opacity-80 transition-opacity duration-500 rounded-lg">
+                    </div>
+                </div>
+                
+                <div class="reveal-right">
+                    <h2 class="font-heading text-4xl font-bold text-white mb-6">About <span class="text-brand">Me</span></h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                        A small river named Duden flows by their place and supplies it with the necessary regelialia. I am a passionate Full Stack Developer with a knack for building robust web applications.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex border-b border-gray-800 pb-2">
+                            <span class="w-32 font-bold text-white">Name:</span>
+                            <span class="text-gray-400">Amit Kushwaha</span>
+                        </div>
+                        <div class="flex border-b border-gray-800 pb-2">
+                            <span class="w-32 font-bold text-white">Education:</span>
+                            <span class="text-gray-400">B.Tech (CSE), SAREC Mirzapur</span>
+                        </div>
+                        <div class="flex border-b border-gray-800 pb-2">
+                            <span class="w-32 font-bold text-white">Email:</span>
+                            <span class="text-gray-400 text-sm md:text-base">amitkushwahaindia123@gmail.com</span>
+                        </div>
+                        <div class="flex border-b border-gray-800 pb-2">
+                            <span class="w-32 font-bold text-white">Phone:</span>
+                            <span class="text-gray-400">(+91) 7355470734</span>
+                        </div>
+                        <div class="flex border-b border-gray-800 pb-2">
+                            <span class="w-32 font-bold text-white">Address:</span>
+                            <span class="text-gray-400">Uttar Pradesh, India</span>
+                        </div>
+                    </div>
+
+                    <!-- FIX: Added the 'download' attribute and linked to the uploaded PDF file. -->
+                    <a href="/download/Amit-resume.pdf.pdf" download="Amit_Kushwaha_Resume.pdf" class="inline-flex items-center gap-2 text-brand font-bold hover:text-white transition-colors uppercase tracking-widest text-sm">
+                        Download CV <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section (Progress Bars like Screenshot) -->
+    <section id="skills" class="py-24 bg-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-bottom">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">My <span class="text-brand">Skills</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Technical proficiency and tools I use to bring ideas to life.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Column 1 -->
+                <div class="space-y-8 reveal-left">
+                    <!-- Skill Item -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white">HTML5 & CSS3</span>
+                            <span class="text-brand">95%</span>
+                        </div>
+                        <div class="h-2 bg-surface2 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand skill-fill" style="--width: 95%"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white">JavaScript (ES6+)</span>
+                            <span class="text-brand">90%</span>
+                        </div>
+                        <div class="h-2 bg-surface2 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand skill-fill" style="--width: 90%"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white">React.js</span>
+                            <span class="text-brand">85%</span>
+                        </div>
+                        <div class="h-2 bg-surface2 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand skill-fill" style="--width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="space-y-8 reveal-right">
+                    <!-- Skill Item -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white">Node.js / Express</span>
+                            <span class="text-brand">80%</span>
+                        </div>
+                        <div class="h-2 bg-surface2 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand skill-fill" style="--width: 80%"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white">MongoDB</span>
+                            <span class="text-brand">75%</span>
+                        </div>
+                        <div class="h-2 bg-surface2 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand skill-fill" style="--width: 75%"></div>
+                        </div>
+                    </div>
+                    <!-- Skill Item -->
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold text-white">C++ & DSA</span>
+                            <span class="text-brand">85%</span>
+                        </div>
+                        <div class="h-2 bg-surface2 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand skill-fill" style="--width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Tools Badges -->
+            <div class="mt-16 flex flex-wrap justify-center gap-4 reveal-bottom">
+                <span class="px-4 py-2 glass rounded-full text-gray-300 text-sm hover:border-brand transition-colors cursor-default">Tailwind CSS</span>
+                <span class="px-4 py-2 glass rounded-full text-gray-300 text-sm hover:border-brand transition-colors cursor-default">Git/GitHub</span>
+                <span class="px-4 py-2 glass rounded-full text-gray-300 text-sm hover:border-brand transition-colors cursor-default">Postman</span>
+                <span class="px-4 py-2 glass rounded-full text-gray-300 text-sm hover:border-brand transition-colors cursor-default">VS Code</span>
+                <span class="px-4 py-2 glass rounded-full text-gray-300 text-sm hover:border-brand transition-colors cursor-default">Vercel</span>
+                <span class="px-4 py-2 glass rounded-full text-gray-300 text-sm hover:border-brand transition-colors cursor-default">Python</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-bottom">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Our <span class="text-brand">Projects</span></h2>
+                <p class="text-gray-400">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="group relative rounded-xl overflow-hidden reveal-bottom">
+                    <!-- Image -->
+                    <div class="aspect-[4/3] bg-surface2 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                        <!-- Placeholder for Project Img -->
+                        <div class="w-full h-full flex items-center justify-center bg-gray-800 text-gray-600">
+                             <i data-lucide="map" class="w-16 h-16 opacity-50"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Content Overlay (Always visible on mobile, hover on desktop) -->
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/90 to-transparent pt-12">
+                        <span class="text-brand text-xs font-bold tracking-widest mb-1 block uppercase">Full Stack</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Wanderlust</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                            Airbnb-inspired travel platform. Features full CRUD, user auth, and image management.
+                        </p>
+                        <div class="flex gap-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <a href="#" class="text-white hover:text-brand" title="View Code"><i data-lucide="github"></i></a>
+                            <a href="#" class="text-white hover:text-brand" title="Live Demo"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="group relative rounded-xl overflow-hidden reveal-bottom" style="transition-delay: 100ms;">
+                    <div class="aspect-[4/3] bg-surface2 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                        <div class="w-full h-full flex items-center justify-center bg-gray-800 text-gray-600">
+                             <i data-lucide="cloud" class="w-16 h-16 opacity-50"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/90 to-transparent pt-12">
+                        <span class="text-brand text-xs font-bold tracking-widest mb-1 block uppercase">React App</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">WeatherHub</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                            Real-time weather dashboard using React and Tailwind CSS. Responsive and fast.
+                        </p>
+                        <div class="flex gap-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <a href="#" class="text-white hover:text-brand"><i data-lucide="github"></i></a>
+                            <a href="#" class="text-white hover:text-brand"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="group relative rounded-xl overflow-hidden reveal-bottom" style="transition-delay: 200ms;">
+                    <div class="aspect-[4/3] bg-surface2 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all duration-500"></div>
+                        <div class="w-full h-full flex items-center justify-center bg-gray-800 text-gray-600">
+                             <i data-lucide="gamepad-2" class="w-16 h-16 opacity-50"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black via-black/90 to-transparent pt-12">
+                        <span class="text-brand text-xs font-bold tracking-widest mb-1 block uppercase">JavaScript Game</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Simon Says</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                            Classic memory game built with pure JS logic and DOM manipulation.
+                        </p>
+                        <div class="flex gap-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <a href="#" class="text-white hover:text-brand"><i data-lucide="github"></i></a>
+                            <a href="#" class="text-white hover:text-brand"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-24 bg-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-heading text-4xl font-bold text-white mb-16 text-center reveal-bottom">Experience & <span class="text-brand">Education</span></h2>
+            
+            <div class="max-w-3xl mx-auto relative border-l-2 border-surface2 ml-4 md:ml-auto">
+                <!-- Exp Item -->
+                <div class="mb-12 pl-8 md:pl-12 relative reveal-left">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-brand border-4 border-bg"></span>
+                    <span class="text-brand font-bold text-sm tracking-widest uppercase mb-1 block">Aug 2023 - Present</span>
+                    <h3 class="text-2xl font-bold text-white mb-1">Web Development Team Member</h3>
+                    <p class="text-gray-500 font-medium mb-4">SAREC (Samrat Ashok Rajkiya Engineering College)</p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Managing and maintaining the official college website. Implementing updates using React.js and Material UI to ensure 99.9% uptime for academic notices and events.
+                    </p>
+                </div>
+
+                <!-- Edu Item -->
+                <div class="mb-12 pl-8 md:pl-12 relative reveal-left">
+                    <span class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-gray-600 border-4 border-bg group-hover:bg-brand"></span>
+                    <span class="text-brand font-bold text-sm tracking-widest uppercase mb-1 block">2023 - 2027</span>
+                    <h3 class="text-2xl font-bold text-white mb-1">Bachelor of Technology (CSE)</h3>
+                    <p class="text-gray-500 font-medium mb-4">Samrat Ashok Rajkiya Engineering College, Mirzapur</p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Computer Science and Engineering major. Focusing on Data Structures, Algorithms, and Full Stack Web Development technologies.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-surface relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-bottom">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-white mb-4">Contact <span class="text-brand">Me</span></h2>
+                <p class="text-gray-400">Have a project in mind? Let's discuss.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Contact Card -->
+                <div class="glass p-8 rounded-xl text-center hover:border-brand transition-colors group reveal-bottom">
+                    <div class="w-16 h-16 bg-surface2 rounded-full flex items-center justify-center mx-auto mb-6 text-brand group-hover:bg-brand group-hover:text-black transition-all">
+                        <i data-lucide="map-pin" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Address</h3>
+                    <p class="text-gray-400">Uttar Pradesh, India</p>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="glass p-8 rounded-xl text-center hover:border-brand transition-colors group reveal-bottom" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-surface2 rounded-full flex items-center justify-center mx-auto mb-6 text-brand group-hover:bg-brand group-hover:text-black transition-all">
+                        <i data-lucide="phone" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Phone</h3>
+                    <p class="text-gray-400">(+91) 7355470734</p>
+                </div>
+
+                <!-- Contact Card -->
+                <div class="glass p-8 rounded-xl text-center hover:border-brand transition-colors group reveal-bottom" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-surface2 rounded-full flex items-center justify-center mx-auto mb-6 text-brand group-hover:bg-brand group-hover:text-black transition-all">
+                        <i data-lucide="mail" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Email</h3>
+                    <p class="text-gray-400 text-sm">amitkushwahaindia123@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-8 mt-16 reveal-bottom">
+                <a href="https://github.com/amit-kushwaha1" class="text-gray-400 hover:text-white transform hover:scale-110 transition-all">
+                    <i data-lucide="github" class="w-8 h-8"></i>
+                </a>
+                <a href="https://linkedin.com/in/amit-kushwaha1" class="text-gray-400 hover:text-white transform hover:scale-110 transition-all">
+                    <i data-lucide="linkedin" class="w-8 h-8"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transform hover:scale-110 transition-all">
+                    <i data-lucide="twitter" class="w-8 h-8"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black border-t border-white/10 text-center">
+        <p class="text-gray-600">
+            Copyright © 2025 All rights reserved | This portfolio is made with <i data-lucide="heart" class="inline w-4 h-4 text-brand"></i> by <span class="text-white">Amit Kushwaha</span>
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Typing Effect
+        new Typed('#typed-text', {
+            strings: ['Full Stack Developer', 'MERN Stack Expert', 'UI/UX Enthusiast', 'Problem Solver'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 2000,
+            loop: true
+        });
+
+        // Scroll Reveal Config
+        const sr = ScrollReveal({
+            origin: 'bottom',
+            distance: '60px',
+            duration: 1000,
+            delay: 200,
+            reset: false // Set to true if you want animations to repeat on scroll up
+        });
+
+        sr.reveal('.reveal-bottom');
+        sr.reveal('.reveal-left', { origin: 'left' });
+        sr.reveal('.reveal-right', { origin: 'right' });
+
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sticky Navbar Logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-black/95');
+                navbar.classList.remove('bg-bg/90');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-black/95');
+                navbar.classList.add('bg-bg/90');
+            }
+        });
+    </script>
+</body>
+</html>
